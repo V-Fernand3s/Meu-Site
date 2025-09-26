@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore - Jogos e Pokémon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="img/GameStore.png" alt="GameStore">
+                <h1>GameStore</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" onclick="showSection('home')">Início</a>
+                <a href="#bestsellers" onclick="showSection('bestsellers')">Mais Vendidos</a>
+                <a href="#promotions" onclick="showSection('promotions')">Promoções</a>
+                <a href="#register" onclick="showSection('register')">Cadastro</a>
+            </nav>
+            <div class="header-actions">
+                <button onclick="showFavorites()" class="btn-icon">
+                    ❤️ Favoritos (<span id="favorites-count">0</span>)
+                </button>
+                <button onclick="showCart()" class="btn-icon">
+                    🛒 Carrinho (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Inicial -->
+    <section id="home" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h2>Bem-vindo à GameStore!</h2>
+                <p>Os melhores jogos, consoles e produtos Pokémon você encontra aqui!</p>
+            </div>
+
+            <div class="categories">
+                <h3>Categorias</h3>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <img src="img/Consoles.webp" alt="Consoles">
+                        <h4>Consoles</h4>
+                    </div>
+                    <div class="category-card">
+                        <img src="img/Jogos.webp" alt="Jogos">
+                        <h4>Jogos</h4>
+                    </div>
+                    <div class="category-card">
+                        <img src="img/Pokemon.jpg" alt="Pokémon">
+                        <h4>Pokémon</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products">
+                <h3>Produtos em Destaque</h3>
+                <div class="product-grid" id="featured-products">
+                    <!-- Produtos serão carregados pelo JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Mais Vendidos -->
+    <section id="bestsellers" class="section">
+        <div class="container">
+            <h2>Mais Vendidos</h2>
+            <div class="product-grid" id="bestsellers-products">
+                <!-- Produtos serão carregados pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Promoções -->
+    <section id="promotions" class="section">
+        <div class="container">
+            <h2>Promoções Imperdíveis</h2>
+            <div class="product-grid" id="promotions-products">
+                <!-- Produtos serão carregados pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Cadastro -->
+    <section id="register" class="section">
+        <div class="container">
+            <div class="register-form">
+                <h2>Cadastre-se</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name">Nome Completo:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefone:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal do Produto -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Conteúdo do produto será carregado aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal do Carrinho -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCartModal()">&times;</span>
+            <h2>Meu Carrinho</h2>
+            <div id="cart-items">
+                <!-- Itens do carrinho serão carregados aqui -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: R$ <span id="cart-total">0,00</span></h3>
+                <button class="btn-primary" onclick="finalizePurchase()">Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal dos Favoritos -->
+    <div id="favoritesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFavoritesModal()">&times;</span>
+            <h2>Meus Favoritos</h2>
+            <div id="favorites-items">
+                <!-- Itens favoritos serão carregados aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
